@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitnessFyzio – Tereza Michálková</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,900;1,700;1,900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--red:#d42b2b;--red2:#b01e1e;--black:#0a0a0a;--dark:#111111;--mid:#1e1e1e;--gray:#888;--white:#ffffff}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden}
+
+/* BRUSH */
+.brush{display:block;width:100%;max-width:280px;height:18px;margin:0.6rem 0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 18'%3E%3Cpath d='M4 13 C30 5,80 16,130 8 C180 2,240 14,276 7' stroke='%23d42b2b' stroke-width='10' stroke-linecap='round' fill='none' opacity='0.95'/%3E%3Cpath d='M10 15 C50 9,110 17,160 11 C210 5,260 16,278 10' stroke='%23d42b2b' stroke-width='5' stroke-linecap='round' fill='none' opacity='0.45'/%3E%3C/svg%3E") no-repeat left center;background-size:contain}
+.brush-lg{max-width:380px;height:24px}
+.brush-w{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 18'%3E%3Cpath d='M4 13 C30 5,80 16,130 8 C180 2,240 14,276 7' stroke='%23ffffff' stroke-width='10' stroke-linecap='round' fill='none' opacity='0.7'/%3E%3Cpath d='M10 15 C50 9,110 17,160 11 C210 5,260 16,278 10' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' fill='none' opacity='0.35'/%3E%3C/svg%3E")}
+.wcard-brush{display:inline-block;width:80px;height:12px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 12'%3E%3Cpath d='M2 9 C15 3,40 10,60 5 C70 3,78 9,79 6' stroke='%23d42b2b' stroke-width='7' stroke-linecap='round' fill='none' opacity='0.95'/%3E%3Cpath d='M5 11 C20 6,45 11,65 7 C73 5,78 10,79 7' stroke='%23d42b2b' stroke-width='3' stroke-linecap='round' fill='none' opacity='0.5'/%3E%3C/svg%3E") no-repeat center;background-size:contain}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1.5rem 3.5rem;transition:background 0.3s,padding 0.3s}
+nav.scrolled{background:rgba(10,10,10,0.96);backdrop-filter:blur(10px);padding:1rem 3.5rem;border-bottom:1px solid rgba(255,255,255,0.06)}
+.logo{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:900;letter-spacing:0.04em;text-transform:uppercase;color:#fff;text-decoration:none}
+.logo span{color:var(--red)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:0.75rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.5);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:#fff}
+.nav-btn{background:var(--red);color:#fff;padding:0.65rem 1.8rem;font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;transition:background 0.2s;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 100%,8px 100%)}
+.nav-btn:hover{background:var(--red2)}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--black);position:relative;overflow:hidden;display:grid;grid-template-columns:55% 45%}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(10,10,10,1) 30%,rgba(10,10,10,0.5) 55%,rgba(10,10,10,0.05) 100%);z-index:1}
+.hero-photo{grid-column:2;background:#181818;filter:grayscale(100%) contrast(1.1);display:flex;align-items:center;justify-content:center;min-height:100vh}
+.hero-photo-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#2a2a2a,#111)}
+.ph{display:flex;flex-direction:column;align-items:center;gap:1rem;opacity:0.25}
+.ph p{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:#888}
+.hero-left{grid-column:1;position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:8rem 3.5rem 5rem}
+.pretitle{font-size:0.72rem;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--red);margin-bottom:1.5rem;display:flex;align-items:center;gap:0.8rem}
+.pretitle::before{content:'';width:2rem;height:2px;background:var(--red)}
+h1.htitle{font-family:'Barlow Condensed',sans-serif;font-size:clamp(4.5rem,8vw,9rem);font-weight:900;line-height:0.9;text-transform:uppercase;letter-spacing:-0.01em;color:#fff}
+h1.htitle .red{color:var(--red)}
+h1.htitle .out{-webkit-text-stroke:2px #fff;color:transparent}
+.hero-sub{font-size:1rem;line-height:1.75;color:rgba(255,255,255,0.5);max-width:42ch;margin-bottom:2.5rem;font-weight:400}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-main{background:var(--red);color:#fff;padding:1.1rem 2.5rem;font-family:'Barlow Condensed',sans-serif;font-size:0.95rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;display:inline-block;transition:background 0.2s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 100%,10px 100%)}
+.btn-main:hover{background:var(--red2)}
+.btn-ghost{border:2px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.65);padding:1.1rem 2.5rem;font-family:'Barlow Condensed',sans-serif;font-size:0.95rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;display:inline-block;transition:all 0.2s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 100%,10px 100%)}
+.btn-ghost:hover{border-color:#fff;color:#fff}
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.08)}
+.hs-num{font-family:'Barlow Condensed',sans-serif;font-size:2.2rem;font-weight:900;color:#fff}
+.hs-num em{color:var(--red);font-style:normal}
+.hs-lbl{font-size:0.65rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-top:0.1rem}
+
+/* WORKOUT CARDS */
+.workout-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--red)}
+.wcard{position:relative;aspect-ratio:3/4;background:var(--mid);overflow:hidden;cursor:pointer}
+.wcard-bg{width:100%;height:100%;filter:grayscale(100%) contrast(1.15);transition:transform 0.4s}
+.wcard:hover .wcard-bg{transform:scale(1.04)}
+.wcard-bg-fill{width:100%;height:100%;background:linear-gradient(160deg,#2e2e2e,#1a1a1a);display:flex;align-items:center;justify-content:center}
+.wcard-hover{position:absolute;inset:0;background:rgba(212,43,43,0.12);opacity:0;transition:opacity 0.3s}
+.wcard:hover .wcard-hover{opacity:1}
+.wcard-content{position:absolute;inset:0;padding:1.2rem;display:flex;flex-direction:column;justify-content:space-between}
+.wcard-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(1.5rem,2.5vw,2.1rem);font-weight:900;text-transform:uppercase;color:#fff;line-height:0.93;text-shadow:0 2px 10px rgba(0,0,0,0.6)}
+.wcard-bot{display:flex;align-items:flex-end;justify-content:space-between}
+.wcard-eq{font-size:0.58rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.55);background:rgba(0,0,0,0.45);padding:0.25rem 0.55rem}
+
+/* SECTIONS */
+.sec{padding:7rem 3.5rem}
+.sec-inner{max-width:1280px;margin:0 auto}
+.lbl{font-size:0.7rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--red);margin-bottom:0.8rem;display:flex;align-items:center;gap:0.8rem}
+.lbl::before{content:'';width:2rem;height:2px;background:var(--red)}
+.sh{font-family:'Barlow Condensed',sans-serif;font-size:clamp(3rem,5vw,5.5rem);font-weight:900;text-transform:uppercase;line-height:0.9;letter-spacing:-0.01em}
+.sh .red{color:var(--red)}
+.sh .out{-webkit-text-stroke:2px #fff;color:transparent}
+
+/* ABOUT */
+.about{background:var(--dark)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-frame{height:520px;background:linear-gradient(160deg,#2a2a2a,#111);position:relative;filter:grayscale(100%)}
+.about-frame::after{content:'';position:absolute;top:1rem;left:1rem;right:-1rem;bottom:-1rem;border:2px solid var(--red);z-index:-1}
+.about-frame-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;opacity:0.25}
+.atext p{font-size:0.93rem;line-height:1.85;color:rgba(255,255,255,0.52);margin-bottom:1.2rem}
+.atext strong{color:#fff;font-weight:600}
+.callout{border-left:4px solid var(--red);padding:1.2rem 1.5rem;background:rgba(212,43,43,0.07);margin:1.5rem 0;font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;color:#fff;line-height:1.2;letter-spacing:0.02em}
+.tag-row{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem}
+.tpill{border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.5);padding:0.4rem 1rem;font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase}
+
+/* FOR WHOM */
+.forwhom{background:var(--black)}
+.fw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.05);margin-top:3rem}
+.fw-item{background:var(--black);padding:3rem 2.5rem;position:relative;transition:background 0.3s}
+.fw-item:hover{background:var(--dark)}
+.fw-item::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+.fw-item:hover::before{transform:scaleX(1)}
+.fw-n{font-family:'Barlow Condensed',sans-serif;font-size:4rem;font-weight:900;color:rgba(255,255,255,0.04);line-height:1;margin-bottom:1rem}
+.fw-title{font-family:'Barlow Condensed',sans-serif;font-size:1.9rem;font-weight:900;text-transform:uppercase;color:#fff;margin-bottom:0.8rem}
+.fw-desc{font-size:0.87rem;line-height:1.75;color:rgba(255,255,255,0.42)}
+
+/* SERVICES */
+.services{background:var(--mid)}
+.srv-list{margin-top:3rem}
+.srv-row{display:flex;align-items:center;gap:2rem;padding:2rem 0;border-bottom:1px solid rgba(255,255,255,0.06);transition:padding-left 0.3s;cursor:default}
+.srv-row:first-child{border-top:1px solid rgba(255,255,255,0.06)}
+.srv-row:hover{padding-left:1rem}
+.srv-row:hover .srv-arr{color:var(--red);transform:translateX(4px)}
+.srv-idx{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;color:var(--red);min-width:3rem;opacity:0.55}
+.srv-name{font-family:'Barlow Condensed',sans-serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:900;text-transform:uppercase;color:#fff;flex:1;line-height:1;letter-spacing:0.01em}
+.srv-tags{display:flex;gap:0.5rem;flex-wrap:wrap}
+.srv-t{background:rgba(212,43,43,0.1);color:var(--red);padding:0.3rem 0.8rem;font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase}
+.srv-arr{font-size:1.5rem;color:rgba(255,255,255,0.18);transition:all 0.3s}
+
+/* DNS */
+.dns{background:var(--red);padding:6rem 3.5rem;position:relative;overflow:hidden}
+.dns::before{content:'DNS';position:absolute;right:-2rem;top:50%;transform:translateY(-50%);font-family:'Barlow Condensed',sans-serif;font-size:28vw;font-weight:900;color:rgba(0,0,0,0.08);line-height:1;pointer-events:none;user-select:none}
+.dns-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:1}
+.dns .lbl{color:rgba(255,255,255,0.55)}
+.dns .lbl::before{background:rgba(255,255,255,0.35)}
+.dns .sh{color:#fff}
+.dns-body{font-size:1rem;line-height:1.8;color:rgba(255,255,255,0.72);margin-bottom:1.3rem}
+.dns-facts{display:flex;flex-direction:column;gap:1.5rem}
+.dns-fact{background:rgba(0,0,0,0.12);padding:1.5rem 2rem;border-left:4px solid rgba(255,255,255,0.35)}
+.dns-ft{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:900;text-transform:uppercase;color:#fff;margin-bottom:0.35rem;letter-spacing:0.04em}
+.dns-fd{font-size:0.83rem;line-height:1.7;color:rgba(255,255,255,0.62)}
+
+/* INSTAGRAM */
+.igstrip{background:var(--black);padding:5rem 3.5rem}
+.ig-inner{max-width:1280px;margin:0 auto}
+.ig-hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2rem;flex-wrap:wrap;gap:1rem}
+.ig-follow{display:flex;align-items:center;gap:0.5rem;color:var(--red);text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase}
+.ig-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.igcell{aspect-ratio:1;overflow:hidden;cursor:pointer;position:relative;transition:transform 0.3s}
+.igcell:hover{transform:scale(1.02);z-index:2}
+.igcell-bg{width:100%;height:100%;filter:grayscale(100%) contrast(1.1);display:flex;align-items:center;justify-content:center}
+.igcell:nth-child(1) .igcell-bg{background:linear-gradient(160deg,#2e2e2e,#1a1a1a)}
+.igcell:nth-child(2) .igcell-bg{background:linear-gradient(160deg,#282828,#161616)}
+.igcell:nth-child(3) .igcell-bg{background:linear-gradient(160deg,#242424,#131313)}
+.igcell:nth-child(4) .igcell-bg{background:linear-gradient(160deg,#2a2a2a,#181818)}
+.igcell:nth-child(5) .igcell-bg{background:linear-gradient(160deg,#262626,#141414)}
+.igcell:nth-child(6) .igcell-bg{background:linear-gradient(160deg,#222,#111)}
+.igcell-lbl{position:absolute;font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.2);text-align:center;padding:0.5rem}
+
+/* CONTACT */
+.contact{background:var(--dark);padding:7rem 3.5rem}
+.contact-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.cinfo{display:flex;gap:1.2rem;align-items:flex-start;margin-bottom:1.8rem}
+.ci-icon{width:44px;height:44px;flex-shrink:0;background:rgba(212,43,43,0.1);border:1px solid rgba(212,43,43,0.2);display:flex;align-items:center;justify-content:center;font-size:1rem}
+.ci-lbl{font-size:0.63rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--red);margin-bottom:0.3rem}
+.ci-val{font-size:0.92rem;color:rgba(255,255,255,0.65)}
+.ci-val a{color:#fff;text-decoration:none}
+.ci-val a:hover{color:var(--red)}
+.cform{background:var(--mid);padding:3rem}
+.cform-title{font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:900;text-transform:uppercase;color:#fff;margin-bottom:2rem;letter-spacing:0.02em}
+.fg{margin-bottom:1.2rem}
+.fg label{display:block;font-size:0.63rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:0.5rem}
+.fg input,.fg textarea,.fg select{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-bottom:2px solid rgba(255,255,255,0.11);padding:0.9rem 1rem;font-size:0.9rem;font-family:'Barlow',sans-serif;color:#fff;outline:none;transition:border-bottom-color 0.2s}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-bottom-color:var(--red)}
+.fg select option{background:#222}
+.fg textarea{min-height:110px;resize:vertical}
+.fsub{width:100%;background:var(--red);color:#fff;border:none;padding:1.2rem;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;cursor:pointer;transition:background 0.2s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 100%,10px 100%)}
+.fsub:hover{background:var(--red2)}
+
+/* FOOTER */
+footer{background:var(--black);border-top:1px solid rgba(255,255,255,0.05);padding:2.5rem 3.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.flogo{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:900;text-transform:uppercase;color:#fff;letter-spacing:0.04em}
+.flogo span{color:var(--red)}
+.flinks{display:flex;gap:2rem}
+.flinks a{font-size:0.68rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.22);text-decoration:none;transition:color 0.2s}
+.flinks a:hover{color:rgba(255,255,255,0.65)}
+footer small{font-size:0.7rem;color:rgba(255,255,255,0.18)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 0.75s ease,transform 0.75s ease}
+.rv.on{opacity:1;transform:none}
+.rl{opacity:0;transform:translateX(-28px);transition:opacity 0.75s ease,transform 0.75s ease}
+.rl.on{opacity:1;transform:none}
+.d1{transition-delay:0.1s}.d2{transition-delay:0.2s}.d3{transition-delay:0.3s}.d4{transition-delay:0.4s}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  nav{padding:1.2rem 2rem}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr}
+  .hero-left{padding:7rem 2rem 4rem}
+  .hero-photo{display:none}
+  .workout-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid,.dns-inner,.contact-inner{grid-template-columns:1fr;gap:3rem}
+  .about-frame{display:none}
+  .fw-grid{grid-template-columns:1fr;gap:0}
+  .ig-grid{grid-template-columns:repeat(3,1fr)}
+  .sec,.dns,.igstrip,.contact{padding:5rem 2rem}
+  footer{padding:2rem 2rem}
+}
+@media(max-width:600px){
+  h1.htitle{font-size:3.8rem}
+  .workout-grid{grid-template-columns:repeat(2,1fr)}
+  .ig-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="logo">Fitness<span>Fyzio</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">O mně</a></li>
+    <li><a href="#sluzby">Služby</a></li>
+    <li><a href="#dns">DNS</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <a href="#kontakt" class="nav-btn">Objednat se</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-photo">
+    <div class="hero-photo-inner">
+      <div class="ph">
+        <svg width="70" height="110" viewBox="0 0 70 110" fill="none"><circle cx="35" cy="24" r="18" fill="rgba(255,255,255,0.2)"/><path d="M5 106C5 72 65 72 65 106" stroke="rgba(255,255,255,0.2)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        <p>Sem vložte Vaši fotografii</p>
+      </div>
+    </div>
+  </div>
+  <div class="hero-left">
+    <div class="pretitle">Fyzioterapie &amp; Fitness · Praha &amp; okolí</div>
+    <h1 class="htitle">
+      POHYB<br>
+      BEZ<br>
+      <span class="red">BOLESTI.</span>
+    </h1>
+    <span class="brush" style="max-width:320px;height:22px;margin:1.2rem 0 2rem"></span>
+    <p class="hero-sub">Propojuji fyzioterapii a fitness. Pracuji s DNS metodou prof. Koláře — funguje od světových sportovců po každodenní uživatele počítačů.</p>
+    <div class="hero-actions">
+      <a href="#kontakt" class="btn-main">Chci konzultaci →</a>
+      <a href="#sluzby" class="btn-ghost">Moje služby</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hs-num">9<em>,8K</em></div><div class="hs-lbl">Sledující</div></div>
+      <div><div class="hs-num"><em>DNS</em></div><div class="hs-lbl">Certifikace</div></div>
+      <div><div class="hs-num">1<em>:1</em></div><div class="hs-lbl">Přístup</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKOUT CARDS -->
+<div class="workout-grid">
+  <div class="wcard">
+    <div class="wcard-bg"><div class="wcard-bg-fill"><svg width="36" height="54" viewBox="0 0 36 54" fill="none"><circle cx="18" cy="12" r="9" fill="rgba(255,255,255,0.1)"/><path d="M3 52C3 36 33 36 33 52" stroke="rgba(255,255,255,0.1)" stroke-width="2" fill="none"/></svg></div></div>
+    <div class="wcard-hover"></div>
+    <div class="wcard-content">
+      <div class="wcard-title">FULL<br>BODY</div>
+      <div class="wcard-bot"><span class="wcard-eq">Expander</span><div class="wcard-brush"></div></div>
+    </div>
+  </div>
+  <div class="wcard">
+    <div class="wcard-bg"><div class="wcard-bg-fill"><svg width="36" height="54" viewBox="0 0 36 54" fill="none"><circle cx="18" cy="12" r="9" fill="rgba(255,255,255,0.1)"/><path d="M3 52C3 36 33 36 33 52" stroke="rgba(255,255,255,0.1)" stroke-width="2" fill="none"/></svg></div></div>
+    <div class="wcard-hover"></div>
+    <div class="wcard-content">
+      <div class="wcard-title">RAMENA<br>&amp; HORNÍ<br>ZÁDA</div>
+      <div class="wcard-bot"><span class="wcard-eq">Jednoručky</span><div class="wcard-brush"></div></div>
+    </div>
+  </div>
+  <div class="wcard">
+    <div class="wcard-bg"><div class="wcard-bg-fill"><svg width="36" height="54" viewBox="0 0 36 54" fill="none"><circle cx="18" cy="12" r="9" fill="rgba(255,255,255,0.1)"/><path d="M3 52C3 36 33 36 33 52" stroke="rgba(255,255,255,0.1)" stroke-width="2" fill="none"/></svg></div></div>
+    <div class="wcard-hover"></div>
+    <div class="wcard-content">
+      <div class="wcard-title">HIIT<br>FULL-BODY</div>
+      <div class="wcard-bot"><span class="wcard-eq">Kotouč / KB</span><div class="wcard-brush"></div></div>
+    </div>
+  </div>
+  <div class="wcard">
+    <div class="wcard-bg"><div class="wcard-bg-fill"><svg width="36" height="54" viewBox="0 0 36 54" fill="none"><circle cx="18" cy="12" r="9" fill="rgba(255,255,255,0.1)"/><path d="M3 52C3 36 33 36 33 52" stroke="rgba(255,255,255,0.1)" stroke-width="2" fill="none"/></svg></div></div>
+    <div class="wcard-hover"></div>
+    <div class="wcard-content">
+      <div class="wcard-title">LEGS<br>&amp; CORE</div>
+      <div class="wcard-bot"><span class="wcard-eq">Medicimbal</span><div class="wcard-brush"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="sec about" id="about">
+  <div class="sec-inner">
+    <div class="about-grid">
+      <div class="rl">
+        <div class="about-frame">
+          <div class="about-frame-inner">
+            <div class="ph"><svg width="70" height="110" viewBox="0 0 70 110" fill="none"><circle cx="35" cy="24" r="18" fill="rgba(255,255,255,0.18)"/><path d="M5 106C5 72 65 72 65 106" stroke="rgba(255,255,255,0.18)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="atext rv">
+        <div class="lbl">O mně</div>
+        <h2 class="sh">TEREZA<br><span class="red">MICHÁLKOVÁ</span></h2>
+        <span class="brush" style="margin-bottom:1.8rem"></span>
+        <p>Roky jsem pracovala v sales a marketingu — pak jsem si řekla, že je čas na změnu. Dnes pomáhám lidem pečovat o fyzické zdraví a <strong>předcházet bolestem páteře a kloubů</strong>, které bílé límečky trápí každý den.</p>
+        <div class="callout">„Místo kampaní dělám kurzy, které zaměstnancům opravdu pomohou."</div>
+        <p>Jsem certifikovaná trenérka <strong>DNS metody</strong> dle Profesora Koláře — přístupu, který využívají Jaromír Jágr i děti se skoliózou. Fyzioterapie a fitness nejsou protiklady. Jsou jedno.</p>
+        <div class="tag-row">
+          <span class="tpill">Bc. Fyzioterapeutka</span>
+          <span class="tpill">DNS Certified</span>
+          <span class="tpill">Balance Club</span>
+          <span class="tpill">Firemní kurzy</span>
+          <span class="tpill">@fitnessfyzio</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHOM -->
+<section class="sec forwhom" id="pro-koho">
+  <div class="sec-inner">
+    <div class="rv">
+      <div class="lbl">Pro koho</div>
+      <h2 class="sh">KAŽDÝ POTŘEBUJE<br><span class="out">JINÝ PŘÍSTUP.</span></h2>
+      <span class="brush brush-lg" style="margin-bottom:2rem"></span>
+    </div>
+    <div class="fw-grid">
+      <div class="fw-item rv d1"><div class="fw-n">01</div><h3 class="fw-title">Bílé límečky</h3><p class="fw-desc">Sedíte 8+ hodin denně a záda vás čím dál víc trápí? Naučím vás cvičit správně — pochopíte příčinu a jak to změnit.</p></div>
+      <div class="fw-item rv d2"><div class="fw-n">02</div><h3 class="fw-title">Sportovci</h3><p class="fw-desc">Vyšší výkon a prevence zranění. DNS aktivuje váš hluboký stabilizační systém a zlepší pohybové vzory v základu.</p></div>
+      <div class="fw-item rv d3"><div class="fw-n">03</div><h3 class="fw-title">Firmy &amp; týmy</h3><p class="fw-desc">Zdraví zaměstnanců = produktivita firmy. Přijdu za vámi. Workshopy a kurzy pro celé kolektivy.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec services" id="sluzby">
+  <div class="sec-inner">
+    <div class="rv">
+      <div class="lbl">Služby</div>
+      <h2 class="sh">CO<br><span class="red">NABÍZÍM</span></h2>
+      <span class="brush" style="margin-bottom:2.5rem"></span>
+    </div>
+    <div class="srv-list rv">
+      <div class="srv-row"><span class="srv-idx">01</span><div class="srv-name">Individuální fyzioterapie</div><div class="srv-tags"><span class="srv-t">Praha &amp; okolí</span><span class="srv-t">1:1</span></div><span class="srv-arr">→</span></div>
+      <div class="srv-row"><span class="srv-idx">02</span><div class="srv-name">Firemní kurzy pohybu</div><div class="srv-tags"><span class="srv-t">Skupinové</span><span class="srv-t">Wellness</span></div><span class="srv-arr">→</span></div>
+      <div class="srv-row"><span class="srv-idx">03</span><div class="srv-name">DNS cvičení</div><div class="srv-tags"><span class="srv-t">Certified</span><span class="srv-t">Prof. Kolář</span></div><span class="srv-arr">→</span></div>
+      <div class="srv-row"><span class="srv-idx">04</span><div class="srv-name">Online konzultace</div><div class="srv-tags"><span class="srv-t">Kdekoli</span><span class="srv-t">Flexibilně</span></div><span class="srv-arr">→</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DNS -->
+<section class="dns" id="dns">
+  <div class="dns-inner">
+    <div class="rv">
+      <div class="lbl">Certifikovaná metoda</div>
+      <h2 class="sh" style="color:#fff">PROČ<br>DNS<span style="-webkit-text-stroke:2px rgba(255,255,255,0.35);color:transparent">?</span></h2>
+      <span class="brush brush-w" style="margin-bottom:1.8rem"></span>
+      <p class="dns-body">Dynamická neuromuskulární stabilizace — metoda vyvinutá v Praze Prof. PaedDr. Pavlem Kolářem, Ph.D. Vychází z toho, jak se pohybový systém přirozeně vyvíjí od narození.</p>
+      <p class="dns-body">Funguje pro světové atlety i pro kohokoliv, kdo trpí bolestmi zad u počítače.</p>
+      <a href="#kontakt" class="btn-main" style="margin-top:1rem;display:inline-block">Chci vědět více →</a>
+    </div>
+    <div class="dns-facts rv d1">
+      <div class="dns-fact"><div class="dns-ft">Přirozené pohybové vzory</div><div class="dns-fd">Nestabilizujeme vědomě — aktivujeme vrozené programy, které máme v sobě od narození.</div></div>
+      <div class="dns-fact"><div class="dns-ft">Funguje pro každého</div><div class="dns-fd">Od Jaromíra Jágra po děti se skoliózou a kancelářské pracovníky s chronickými bolestmi zad.</div></div>
+      <div class="dns-fact"><div class="dns-ft">Certifikace Praha</div><div class="dns-fd">Rehabilitation Prague School · DNS Certified Exercise Trainer · Prof. Pavel Kolář, Ph.D.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="igstrip">
+  <div class="ig-inner">
+    <div class="ig-hdr">
+      <div class="rv"><div class="lbl">Instagram</div><h2 class="sh" style="font-size:2.5rem">@FITNESSFYZIO</h2></div>
+      <a href="https://www.instagram.com/fitnessfyzio/" target="_blank" class="ig-follow rv">Sledovat →</a>
+    </div>
+    <div class="ig-grid">
+      <div class="igcell rv d1"><div class="igcell-bg"><div class="igcell-lbl">Full Body<br>Workout</div></div></div>
+      <div class="igcell rv d1"><div class="igcell-bg"><div class="igcell-lbl">DNS<br>Technika</div></div></div>
+      <div class="igcell rv d2"><div class="igcell-bg"><div class="igcell-lbl">My<br>Leg Day</div></div></div>
+      <div class="igcell rv d2"><div class="igcell-bg"><div class="igcell-lbl">HIIT<br>Cardio</div></div></div>
+      <div class="igcell rv d3"><div class="igcell-bg"><div class="igcell-lbl">Firemní<br>Kurzy</div></div></div>
+      <div class="igcell rv d3"><div class="igcell-bg"><div class="igcell-lbl">Kettlebell<br>Training</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="kontakt">
+  <div class="contact-inner">
+    <div>
+      <div class="lbl rv">Kontakt</div>
+      <h2 class="sh rv">ZAČNĚME<br><span class="red">PRACOVAT.</span></h2>
+      <span class="brush rv" style="margin-bottom:2.5rem"></span>
+      <div class="cinfo rv d1"><div class="ci-icon">📍</div><div><div class="ci-lbl">Adresa</div><div class="ci-val">Nová Ves pod Pleší<br>Středočeský kraj, ČR</div></div></div>
+      <div class="cinfo rv d2"><div class="ci-icon">📞</div><div><div class="ci-lbl">Telefon</div><div class="ci-val"><a href="tel:+420731575171">+420 731 575 171</a></div></div></div>
+      <div class="cinfo rv d2"><div class="ci-icon">✉️</div><div><div class="ci-lbl">E-mail</div><div class="ci-val"><a href="mailto:teriik.michalkova@gmail.com">teriik.michalkova@gmail.com</a></div></div></div>
+      <div class="cinfo rv d3"><div class="ci-icon">📱</div><div><div class="ci-lbl">Instagram</div><div class="ci-val"><a href="https://www.instagram.com/fitnessfyzio/" target="_blank">@fitnessfyzio</a></div></div></div>
+    </div>
+    <div class="cform rv d1">
+      <div class="cform-title">NAPIŠTE MI</div>
+      <div class="fg"><label>Jméno</label><input type="text" placeholder="Vaše jméno"></div>
+      <div class="fg"><label>E-mail</label><input type="email" placeholder="vas@email.cz"></div>
+      <div class="fg"><label>Zájem o</label><select><option>Individuální fyzioterapii</option><option>Firemní kurz</option><option>DNS cvičení</option><option>Online konzultaci</option></select></div>
+      <div class="fg"><label>Zpráva</label><textarea placeholder="S čím potřebujete pomoci?"></textarea></div>
+      <button class="fsub">Odeslat zprávu →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="flogo">Fitness<span>Fyzio</span></div>
+  <div class="flinks">
+    <a href="#about">O mně</a>
+    <a href="#sluzby">Služby</a>
+    <a href="#dns">DNS</a>
+    <a href="#kontakt">Kontakt</a>
+    <a href="https://www.instagram.com/fitnessfyzio/" target="_blank">Instagram</a>
+  </div>
+  <small>© 2025 Tereza Michálková · fitnessfyzio.cz</small>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60));
+const obs=new IntersectionObserver(e=>e.forEach(i=>{if(i.isIntersecting){i.target.classList.add('on');obs.unobserve(i.target)}}),{threshold:0.1});
+document.querySelectorAll('.rv,.rl').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
